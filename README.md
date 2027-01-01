@@ -4,7 +4,7 @@
 
 Zhenghao Kong · Shanghai Jiao Tong University · CS3339 research project, 2026
 
-[Project Page](https://zhkong923.github.io/omni-audit/) · [Video](https://zhkong923.github.io/omni-audit/#film39) (site update pending deployment) · [Paper](publications/paper.pdf) · [Supplement](publications/supplementary.pdf)
+[Project Page](https://zhkong923.github.io/omni-audit/) · [Video](https://zhkong923.github.io/omni-audit/#film39) · [Paper](publications/paper.pdf) · [Supplement](publications/supplementary.pdf)
 
 [Paper source](report/main.tex) · [Supplement source](report/supplementary.tex) · [Analysis code](src/benchmark) · [Offline example](examples/offline.py) · [Results](results/contrasts.csv)
 
