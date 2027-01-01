@@ -1,0 +1,27 @@
+\begin{tikzpicture}
+\begin{groupplot}[oa,group style={group size=2 by 1,horizontal sep=43pt},
+ width=.385\linewidth,height=95pt,title style={font=\small,yshift=1pt}]
+\nextgroupplot[title={\textbf{(a)} Correct out of 96},xmin=50,xmax=100,xtick={50,60,...,100},
+ ymin=.15,ymax=3.86,ytick={1,2,3},yticklabels={Z,Y,X},xmajorgrids]
+\foreach \sys in {X,Y,Z}{
+ \edef\oaPlot{\noexpand\addplot[model\sys,mark=none] table[x=hits,y=row]{score\sys.dat};}\oaPlot
+ \addplot[only marks,mark=*,mark size=2.4pt,mark options={fill=white},ink,
+ nodes near coords,nodes near coords style={font=\small,above,inner sep=5pt},point meta=x,
+ restrict expr to domain={\coordindex}{0:0}] table[x=hits,y=row]{score\sys.dat};
+ \addplot[only marks,mark=*,mark size=2.4pt,ink,nodes near coords,
+ nodes near coords style={font=\small,above},point meta=x,
+ restrict expr to domain={\coordindex}{1:1}] table[x=hits,y=row]{score\sys.dat};
+}
+\node[font=\small] at (axis cs:75,.48) {$\circ$ Ordinal \quad $\bullet$ Seconds};
+\nextgroupplot[title={\textbf{(b)} Gains / initial errors (72 decisions per quarter)},
+ xmin=0,xmax=72,ymin=.4,ymax=4.65,xtick={0,12,...,72},ytick={1,2,3,4},yticklabels={Q4,Q3,Q2,Q1},xmajorgrids]
+\addplot[xbar,bar width=11pt,bar shift=0pt,fill=ink!15,draw=none]table[x=room,y=row]{quarters.dat};
+\addplot[xbar,bar width=5pt,bar shift=0pt,fill=accent,draw=none]table[x=gain,y=row]{quarters.dat};
+\addplot[only marks,mark=none,visualization depends on={\thisrow{gain} \as \gain},
+ visualization depends on={\thisrow{room} \as \roomnum},
+ nodes near coords={$\pgfmathprintnumber{\gain}/\pgfmathprintnumber{\roomnum}$},
+ nodes near coords style={anchor=west,font=\small,text=ink},
+ restrict y to domain=1:3]table[x=room,y=row]{quarters.dat};
+\node[anchor=west,font=\small,text=ink] at (axis cs:0,4) {No initial errors};
+\end{groupplot}
+\end{tikzpicture}

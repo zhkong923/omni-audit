@@ -1,0 +1,5 @@
+# Synthetic protocol
+
+Closed after the fixture run.
+
+Keep every attempted row.

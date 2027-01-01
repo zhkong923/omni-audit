@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\pgfplotstableread{crossing.dat}\oaCrossData
+\begin{axis}[oa,width=.84\linewidth,height=112pt,
+ xlabel={Cost of rejecting a true match ($r$)},ylabel={Expected loss per query},
+ xmin=0,xmax=5,ymin=.22,ymax=.92,xtick={0,...,5},ytick={.3,.4,.5,.6,.7,.8,.9},
+ ymajorgrids,legend style={at={(.5,1.04)},anchor=south,legend columns=3,draw=none,font=\small,
+ /tikz/every even column/.append style={column sep=12pt}}]
+\fill[pale] (axis cs:0,.22) rectangle (axis cs:1,.92);
+\addplot[modelX,mark=o,mark size=3pt] table[x=r,y=X]{cost.dat};
+\addplot[modelY,dashed] table[x=r,y=Y]{cost.dat};
+\addplot[modelZ,densely dotted,line width=1.1pt,mark size=2pt] table[x=r,y=Z]{cost.dat};
+\legend{X,Y,Z}
+\addplot[only marks,mark=o,mark size=3pt,black] table[x=r,y=risk]{crossing.dat};
+\pgfplotstablegetelem{0}{r}\of{\oaCrossData}
+\edef\oaX{\pgfplotsretval}
+\draw[ink!65,thin,dashed] (axis cs:\oaX,.22)--(axis cs:\oaX,.92);
+\node[fill=white,inner sep=2pt,font=\small] at (axis cs:\oaX,.85) {$r\approx 3.52$};
+\node[ink,font=\small] at (axis cs:.5,.83) {$[0,1]$};
+\node[accent,font=\small] at (axis cs:2.08,.307) {Z lowest};
+\node[warm,font=\small] at (axis cs:4.26,.307) {Y lowest};
+\end{axis}
+\end{tikzpicture}

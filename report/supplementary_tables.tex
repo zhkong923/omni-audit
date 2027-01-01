@@ -1,0 +1,219 @@
+% Generated from RQ1 6ee271965cec7469c853423e60aecad5c0b3f97517d20a379a0436a46964838c, RQ2 3a809fb8b5ac5f8f493ebbf561e470fd0c1c135ff57762bf92487cc5fe9a2197, DAVE b52dc3c6d88a1f5fb6495cb55439442242edf4d9b2be4aa58b5e7c07b99f8df8, DAVE extended 9dbb5b1b5a4efce9d7ec19fb5ce979a1c56047dd7bb91c26d0c30d27d0e6e754, OVB 76285e970155cecbc5cc81d38811ebed6d54cf0ce8a2bdd3d5cac3d4e4c4fc79, RQ1-processing b9aa21e3be9fe6edddbd20af759b29a36d575ff2d8fb4dbaf64b302c9987ae6d, and RQ3-A natural d5740066d841936e4140df6c5c617df48fd752c4b9876eda175ca0ea88505a99. Do not edit by hand.
+
+% End-to-end accuracy: invalid first attempt is incorrect; exploratory strata only.
+
+\begin{longtable}{p{0.52\textwidth}rrrr}
+\caption{OmniVideoBench by reasoning task (exploratory).}\label{tab:s-rq1-task}\\
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endfirsthead
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endhead
+attribute comparison & 21 & 42.9 & 19.0 & 47.6 \\
+background\&music understanding & 47 & 31.9 & 40.4 & 36.2 \\
+causal reasoning & 140 & 42.1 & 37.1 & 44.3 \\
+counting & 155 & 28.4 & 29.7 & 31.0 \\
+ego reasoning & 71 & 47.9 & 46.5 & 50.7 \\
+fine-grained perception & 91 & 39.6 & 39.6 & 39.6 \\
+hypothetical reasoning & 24 & 45.8 & 41.7 & 33.3 \\
+reference reasoning & 98 & 31.6 & 30.6 & 35.7 \\
+relationship reasoning & 24 & 70.8 & 50.0 & 62.5 \\
+sentiment analysis & 81 & 45.7 & 46.9 & 43.2 \\
+spatial understanding & 62 & 38.7 & 24.2 & 32.3 \\
+summarization & 49 & 53.1 & 40.8 & 42.9 \\
+temporal understanding & 137 & 35.8 & 29.9 & 32.8 \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{p{0.52\textwidth}rrrr}
+\caption{OmniVideoBench by video category (exploratory).}\label{tab:s-rq1-video}\\
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endfirsthead
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endhead
+Arts\&TV Show & 253 & 36.4 & 33.2 & 36.0 \\
+Cartoon & 192 & 41.7 & 35.9 & 40.6 \\
+Documentary & 36 & 36.1 & 25.0 & 33.3 \\
+Ego & 107 & 46.7 & 43.0 & 44.9 \\
+News & 19 & 47.4 & 36.8 & 47.4 \\
+Others & 181 & 39.8 & 38.7 & 39.8 \\
+Sports & 61 & 36.1 & 37.7 & 42.6 \\
+Vlog & 151 & 35.8 & 31.8 & 34.4 \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{p{0.52\textwidth}rrrr}
+\caption{MMAU by audio class.}\label{tab:s-rq2-class}\\
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endfirsthead
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endhead
+music & 334 & 75.1 & 77.8 & 72.5 \\
+sound & 333 & 84.1 & 82.0 & 83.5 \\
+speech & 333 & 82.0 & 80.5 & 81.1 \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{p{0.52\textwidth}rrrr}
+\caption{MMAU by broad task category.}\label{tab:s-rq2-category}\\
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endfirsthead
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endhead
+Information Extraction & 323 & 83.3 & 82.7 & 81.1 \\
+Reasoning & 677 & 79.0 & 78.9 & 78.0 \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{p{0.52\textwidth}rrrr}
+\caption{MMAU by annotated difficulty.}\label{tab:s-rq2-difficulty}\\
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endfirsthead
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endhead
+easy & 224 & 77.2 & 79.5 & 75.9 \\
+hard & 236 & 77.1 & 76.7 & 73.7 \\
+medium & 540 & 83.1 & 81.9 & 82.6 \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{p{0.52\textwidth}rrrr}
+\caption{MMAU by verified input duration.}\label{tab:s-rq2-duration}\\
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endfirsthead
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endhead
+$t<5$ s & 80 & 85.0 & 85.0 & 82.5 \\
+$5\le t<10$ s & 111 & 81.1 & 80.2 & 84.7 \\
+$10\le t<30$ s & 717 & 80.1 & 79.9 & 78.2 \\
+$t\ge 30$ s & 92 & 78.3 & 77.2 & 75.0 \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{p{0.52\textwidth}rrrr}
+\caption{MMAU by fine-grained task subtype (exploratory).}\label{tab:s-rq2-subtask}\\
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endfirsthead
+\toprule
+Group & $n$ & X (\%) & Y (\%) & Z (\%) \\
+\midrule
+\endhead
+Acoustic Scene Reasoning & 48 & 81.2 & 72.9 & 79.2 \\
+Acoustic Source Inference & 48 & 87.5 & 89.6 & 87.5 \\
+Ambient Sound Interpretation & 48 & 83.3 & 83.3 & 79.2 \\
+Conversational Fact Retrieval & 22 & 100.0 & 100.0 & 95.5 \\
+Counting & 29 & 75.9 & 58.6 & 72.4 \\
+Dissonant Emotion Interpretation & 35 & 91.4 & 94.3 & 97.1 \\
+Eco-Acoustic Knowledge & 47 & 83.0 & 76.6 & 83.0 \\
+Emotion Flip Detection & 20 & 55.0 & 55.0 & 60.0 \\
+Emotion State summarisation & 44 & 70.5 & 68.2 & 63.6 \\
+Emotional Tone Interpretation & 33 & 93.9 & 93.9 & 90.9 \\
+Event-Based Knowledge Retrieval & 33 & 90.9 & 87.9 & 84.8 \\
+Event-Based Sound Reasoning & 48 & 89.6 & 89.6 & 87.5 \\
+Harmony and Chord Progressions & 33 & 78.8 & 78.8 & 75.8 \\
+Instrumentation & 35 & 80.0 & 91.4 & 80.0 \\
+Key highlight Extraction & 21 & 100.0 & 100.0 & 100.0 \\
+Lyrical Reasoning & 10 & 90.0 & 90.0 & 90.0 \\
+Melodic Structure Interpretation & 33 & 75.8 & 78.8 & 69.7 \\
+Multi Speaker Role Mapping & 27 & 100.0 & 100.0 & 100.0 \\
+Musical Genre Reasoning & 34 & 82.4 & 82.4 & 82.4 \\
+Musical Texture Interpretation & 34 & 85.3 & 82.4 & 73.5 \\
+Phonemic Stress Pattern Analysis & 53 & 60.4 & 64.2 & 60.4 \\
+Phonological Sequence Decoding & 49 & 91.8 & 89.8 & 93.9 \\
+Rhythm and Tempo Understanding & 46 & 78.3 & 73.9 & 71.7 \\
+Socio-cultural Interpretation & 20 & 85.0 & 85.0 & 85.0 \\
+Sound-Based Event Recognition & 46 & 89.1 & 89.1 & 93.5 \\
+Temporal Event Reasoning & 48 & 75.0 & 72.9 & 75.0 \\
+Temporal Reasoning & 56 & 39.3 & 51.8 & 42.9 \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{p{0.52\textwidth}rrr}
+\caption{DAVE EPIC regular questions ($n=120$): accuracy and selection of option E (\%).}\label{tab:s-dave}\\
+\toprule
+Condition or answer behavior & X & Y & Z \\
+\midrule
+\endfirsthead
+\toprule
+Condition or answer behavior & X & Y & Z \\
+\midrule
+\endhead
+Original video accuracy & 29.2 & 22.5 & 41.7 \\
+Separated video+audio accuracy & 70.8 & 71.7 & 72.5 \\
+Question-only accuracy & 3.3 & 0.0 & 0.0 \\
+Original selected E & 48.3 & 60.8 & 10.8 \\
+Separated selected E & 5.0 & 5.8 & 11.7 \\
+\bottomrule
+\end{longtable}
+\begin{table}[t]
+\centering
+\caption{DAVE regular-question pairwise differences in input-path gain (separated minus original), source-cluster 95\% intervals, and Holm-adjusted $p$ values across three contrasts.}\label{tab:s-dave-pairs}
+\begin{tabular}{lrrrr}
+\toprule
+Contrast & $\Delta$ (pp) & 95\% CI & $p_{\mathrm{Holm}}$ & $n$ \\
+\midrule
+X-Y & -7.5 & [-17.1, +1.7] & 0.1740 & 120 \\
+X-Z & +10.8 & [+0.0, +22.0] & 0.1680 & 120 \\
+Y-Z & +18.3 & [+7.6, +29.0] & 0.0045 & 120 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{longtable}{p{0.36\textwidth}rrrrr}
+\caption{Additional controlled-batch estimates. OVB contrasts separated minus original input on the fixed 180-question balanced sample; RQ1-processing contrasts CRF28 re-encoding minus original on 120 uploadable videos. Values are ITT accuracy (\%) and paired differences (pp) with source-cluster 95\% intervals and Holm-adjusted $p$ values across the three models.}\label{tab:s-followup-effects}\\
+\toprule
+Contrast (model) & First & Second & $\Delta$ & 95\% CI & $p_{\mathrm{Holm}}$ \\
+\midrule
+\endfirsthead
+\toprule
+Contrast (model) & First & Second & $\Delta$ & 95\% CI & $p_{\mathrm{Holm}}$ \\
+\midrule
+\endhead
+OVB input path (X) & 43.3 & 45.6 & +2.2 & [-4.5, +9.4] & 1.0000 \\
+OVB input path (Y) & 41.7 & 33.3 & -8.3 & [-15.6, -1.1] & 0.1044 \\
+OVB input path (Z) & 41.1 & 43.9 & +2.8 & [-5.0, +10.2] & 1.0000 \\
+RQ1 CRF28 vs original (X) & 34.2 & 35.8 & +1.7 & [+0.0, +4.2] & 0.9997 \\
+RQ1 CRF28 vs original (Y) & 36.7 & 39.2 & +2.5 & [+0.0, +5.8] & 0.7415 \\
+RQ1 CRF28 vs original (Z) & 45.8 & 46.7 & +0.8 & [-3.3, +5.0] & 1.0000 \\
+\bottomrule
+\end{longtable}
+\begin{longtable}{p{0.30\textwidth}rrrrr}
+\caption{Synthesized English speech counterfactuals (24 pairs, 48 members per model): A-only vs AV path for each model. Both values are percentage correct; paired semantic flips count pairs where both members are correct and answers change with the gold member. The AV$-$A descriptive bootstrap interval degenerates to $[-50,-50]$ points because every pair has the same saturated pattern, not because population uncertainty is zero.}\label{tab:s-counterfactual}\\
+\toprule
+Model & A (\%) & AV (\%) & $\Delta$ (pp) & A flips & AV flips \\
+\midrule
+\endfirsthead
+\toprule
+Model & A (\%) & AV (\%) & $\Delta$ (pp) & A flips & AV flips \\
+\midrule
+\endhead
+X & 100.0 & 50.0 & -50.0 & 24/24 & 0/24 \\
+Y & 100.0 & 50.0 & -50.0 & 24/24 & 0/24 \\
+Z & 100.0 & 50.0 & -50.0 & 24/24 & 0/24 \\
+\bottomrule
+\end{longtable}

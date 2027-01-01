@@ -1,0 +1,52 @@
+name: OmniAudit project page
+on:
+  push:
+    branches: [main]
+    paths: &inputs
+      - 'website/**'
+      - 'publications/supplementary.pdf'
+      - 'publications/paper.pdf'
+      - 'video/site/media/film39.*'
+      - '.github/workflows/omni-preview.yml'
+  pull_request:
+    branches: [main]
+    paths: *inputs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /website/
+            /publications/supplementary.pdf
+            /publications/paper.pdf
+            /video/site/media/film39.*
+      - run: python3 -B website/test_build.py
+      - run: python3 -B website/build.py "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_APPROVED_SHA == github.sha
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    needs: stage
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_APPROVED_SHA == github.sha
+    concurrency:
+      group: omni-film-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: release

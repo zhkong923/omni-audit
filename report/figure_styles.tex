@@ -1,0 +1,24 @@
+\usepackage{amsmath,amssymb,pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{20334B}
+\definecolor{accent}{HTML}{126D72}
+\definecolor{warm}{HTML}{B55C38}
+\definecolor{pale}{HTML}{F0F5F5}
+\pgfplotsset{
+ oa/.style={scale only axis,axis line style={draw=ink!68,line width=.32pt},
+ tick style={draw=ink!60,thin},tick align=outside,major tick length=2pt,
+ tick label style={font=\small,text=ink},label style={font=\small,text=ink},
+ title style={font=\small,text=ink},legend style={draw=none,font=\small,fill=none},
+ grid style={black!12,line width=.28pt},scaled ticks=false,clip=false,
+ every axis plot/.append style={line width=.85pt,mark size=1.9pt}},
+ modelX/.style={ink,mark=*},modelY/.style={warm,mark=square*},
+ modelZ/.style={accent,mark=triangle*,mark size=2.55pt},
+ modelMean/.style={black,mark=diamond*,mark size=2.65pt},
+ ci/.style={only marks,error bars/.cd,x dir=both,x explicit,
+ error bar style={line width=.85pt},error mark options={rotate=90,mark size=1.7pt,line width=.6pt}},
+ value/.style={only marks,mark=none,point meta=explicit,nodes near coords,
+ nodes near coords style={font=\small,anchor=east,text=ink,inner sep=0pt,
+ /pgf/number format/.cd,fixed,precision=1,fixed zerofill}}
+}
+\newcommand{\oaCI}[2]{\addplot[model#1,ci] table[x=mean,y=row,x error minus=lo,x error plus=hi]{#2-#1.dat};}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the OmniAudit research report and accompanying software."
+type: software
+title: "On the Sensitivity of Audio-Visual Evaluation to Input Protocols in Omni Models"
+authors:
+  - family-names: Kong
+    given-names: Zhenghao
+repository-code: "https://github.com/zhkong923/omni-audit"
+preferred-citation:
+  type: report
+  title: "On the Sensitivity of Audio-Visual Evaluation to Input Protocols in Omni Models"
+  authors:
+    - family-names: Kong
+      given-names: Zhenghao
+  year: 2026
+  url: "https://github.com/zhkong923/omni-audit"

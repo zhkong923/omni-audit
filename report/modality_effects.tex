@@ -1,0 +1,19 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[oa,width=.61\linewidth,height=125pt,
+ xmin=-5,xmax=24,ymin=.3,ymax=11.7,xtick={-5,0,5,10,15,20},xmajorgrids,
+ ytick={11,10,9,7,6,5,3,2,1},yticklabels={X,Y,Z,X,Y,Z,X,Y,Z},ytick style={draw=none},
+ extra x ticks={0},extra x tick labels={},
+ extra x tick style={grid=major,grid style={ink!70,thin}}]
+\oaCI{X}{paired}\oaCI{Y}{paired}\oaCI{Z}{paired}
+\addplot[value] table[x expr=30,y=row,meta=mean]{paired.dat};
+\foreach \y/\ds/\lab in {10/OVB/AV$-$V,6/OVB/AV$-$T,2/MMAU/A$-$T}{
+ \edef\next{\noexpand\node[anchor=east,align=right,text=ink,font=\noexpand\small]
+ at (axis cs:-8.7,\y) {\ds\noexpand\\\noexpand\mbox{\lab}};}\next}
+\node[anchor=east,text=ink,font=\small,inner sep=0pt] at (axis cs:30,-.62) {pp};
+\end{axis}
+\end{tikzpicture}
+\caption{Paired accuracy differences (first input minus second, pp). Rows compare the same 180 OmniVideoBench (OVB) or 150 MMAU questions. Bars give individual 95\% source-cluster intervals (10,000 draws). Section~5 compares systems separately.}
+\label{fig:modality-effects}
+\end{figure}

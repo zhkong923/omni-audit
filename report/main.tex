@@ -1,0 +1,273 @@
+% Public research report. Figures and review examples adapted for distribution.
+
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[letterpaper,top=.9in,bottom=.85in,left=.7in,right=.7in,columnsep=.3in]{geometry}
+\usepackage{times,booktabs,graphicx,caption,cuted}
+\usepackage[numbers,sort&compress]{natbib}
+\date{}
+\usepackage{float}
+\usepackage{tikz}
+
+\definecolor{cvprblue}{RGB}{0,96,138}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+
+
+\title{On the Sensitivity of Audio-Visual Evaluation to Input Protocols in Omni Models}
+\author{Zhenghao Kong\\Shanghai Jiao Tong University}
+\hypersetup{pdfauthor={Zhenghao Kong},pdftitle={On the Sensitivity of Audio-Visual Evaluation to Input Protocols in Omni Models}}
+
+\input{figure_styles}
+
+\captionsetup{font={small,rm},labelfont={normalfont,small,rm}}
+\begin{document}
+\maketitle
+
+\begin{strip}
+\captionsetup{hypcap=false}
+\centering
+\begin{tikzpicture}[font=\small\sffamily]
+\fill[pale] (0,0) rectangle (16.8,2.65);
+\node[anchor=west,text=ink] at (.3,2.22) {\bfseries DAVE \quad 84 items $\times$ 3 systems};
+\node[anchor=west,text=ink] at (7,2.22) {Accuracy on the same items};
+\foreach \y/\w/\c/\desc/\val in {1.47/3.45/ink/Intact video/34.5,0.55/6.75/accent/Intact video + matching WAV/67.5}{
+\node[anchor=west,text=\c] at (.3,\y) {\desc};
+\fill[\c] (7.1,\y-.25) rectangle (7.1+\w,\y+.25);
+\node[anchor=west,text=\c] at (7.2+\w,\y) {\bfseries \val\%};}
+\end{tikzpicture}
+\captionof{figure}{The same sound, delivered twice. On 84 DAVE items, adding a WAV to the intact video raised accuracy from 87/252 (34.5\%) to 170/252 (67.5\%) across three systems, a gain of 32.9 pp (95\% source-cluster CI [25.0, 40.9] pp). Negative items require rejecting all candidates. Subgroup changes are descriptive.}
+\label{fig:delivery}
+\end{strip}
+
+\begin{abstract}
+Three omni systems differed by at most 3.6 percentage points on OmniVideoBench and 1.4 on MMAU. On 84 DAVE items, adding a separate copy of the soundtrack to the intact video raised mean accuracy by 32.9 points. All three improved on regular items. Correct rejection fell for X, held steady for Y and rose for Z. When sounds conflicted, choices tracked the separate file despite poor recognition from embedded audio alone. Extending clips from 12 to 36 seconds reduced accuracy by 20.6 points with competing sweeps and 1.2 with steady tones. We recommend testing Z first when audio is supplied separately and false acceptance is costly.
+\end{abstract}
+
+\section{Introduction}
+What changes when a model receives a second copy of a video soundtrack as a separate audio file? The audible content stays the same, but measured performance can change substantially (Fig.~\ref{fig:delivery}). On DAVE~\cite{radevski2025dave}, this change can help a system select the right action yet make it less likely to reject a list with no correct answer.
+
+\noindent\textbf{Related work.} OmniVideoBench varies sampling and available modalities~\cite{li2025omnivideobench}. AVUT tests text shortcuts~\cite{yang2025avut}, ANCHOR evaluates grounding cues~\cite{julin2026anchor}, and conflict studies vary cues across modalities~\cite{yan2026preference}. We vary how sound is delivered and test recognition on each channel to interpret what happens when the sounds disagree.
+
+\section{Evaluation setting}
+OmniVideoBench contains 1,000 multiple-choice questions across 13 task types and 628 videos~\cite{li2025omnivideobench}. To retain events anywhere in each clip, we sent the full timeline as one video with embedded audio. We uploaded 283 files unchanged, recoded only audio for five and recoded both streams for 340 to meet codec and 40 MiB upload limits. All systems received the same files. The benchmark run used neither extracted frames nor a separate audio file. Full transcodes used H.264 with 64 kb/s AAC. A duration-based bit budget capped the long edge at 640, 854, 960 or native pixels and frame rate at 8, 8, 12 or 30 fps, respectively, without upsampling. The service controls subsequent sampling.
+
+\noindent\textbf{Scoring.} OmniVideoBench used four choices (A--D) in the original order. We asked for the option letter alone. We streamed at temperature zero with reasoning effort set to none and a 16,384-token ceiling to reduce truncation. A valid response required HTTP 200, normal stop and one uppercase letter, optionally followed by a period or a closing parenthesis. We ignored surrounding whitespace. The primary score counts failures as errors across all 1,000 first attempts per system. Valid-only and technical-repair estimates are separate. A parsed choice refers to the selected option after mapping the letter to its meaning. Pairwise intervals resample source videos 10,000 times and adjust for three model pairs.
+
+\noindent\textbf{Audio coverage.} OmniVideoBench contains only 91 music and 147 sound questions, often with visual cues. MMAU test-mini~\cite{sakshi2024mmau} offers 334 music and 333 sound questions without a picture. A pilot on nine hard items (three per class) yielded 7/9, 9/9 and 6/9 for X, Y and Z. Only the full run contributed to the scores. We kept the released options and grouped the 1,000 questions by identical audio content into 904 clusters for 10,000 paired bootstrap draws. Training exposure to either public dataset is unknown.
+
+\noindent\textbf{Matched inputs.} We sampled 60 OmniVideoBench and 50 MMAU questions per audio class without using model scores (175 videos and 146 audio clusters). On video questions we compared full video (AV), the same prepared frames with a zero-amplitude track (V), extracted audio (A) and text alone (T). We used MP3 if WAV exceeded the upload limit. On MMAU we compared A and T. We interleaved conditions with fixed text, choices and decoding. We resampled sources jointly across systems and conditions, weighting classes equally. Our primary tests for this diagnostic compared systems on the accuracy change from V to AV, with Holm correction across pairs.
+
+\section{Shared errors on video questions}
+\begin{table}[t]
+\centering
+\caption{First-attempt OmniVideoBench results. The main score counts first-pass failures as incorrect. The repair score substitutes independent reruns only for technical failures.}
+\label{tab:rq1}
+\begin{tabular}{lrrr}
+\toprule
+ & X & Y & Z \\
+\midrule
+First-pass accuracy (\%) & 39.2 & 35.6 & 38.8 \\
+After technical repair (\%) & 40.5 & 36.9 & 39.8 \\
+First-pass valid ($n$) & 976 & 978 & 976 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+X has the highest point estimate before and after technical repair (Table~\ref{tab:rq1}). The order stays $X>Z>Y$, but the evidence changes. The X--Y gap is 3.6 points in both analyses. Its simultaneous 95\% interval changes from $[0.10,7.13]$ to $[0,7.13]$, now including zero. X leads Z by only 0.4 points on the first pass $[-3.20,4.13]$. Re-encoding the picture at CRF 28 on 120 distinct uploadable sources changed mean accuracy by $+1.7$ points $[-0.3,3.6]$. This check does not cover the heavier processing needed for oversized files.
+
+On 450 of 1,000 items no system received credit, including technical failures. One system earned credit on 189 items, two on 136 and all three on 225. Even among the 953 questions with three valid answers, all three chose incorrectly on 431. We treat audio categories and duration as exploratory. A music label, for example, can describe a question that uses sound to locate a visual event.
+
+\noindent\textbf{Shared footage and item difficulty.} After technical repair, 446 questions still defeated all three. Independently permuting each system's correctness within videos preserved its score on each video but predicted 377 joint failures (95\% null range 366--387 over 2,000 draws). Matching on both video and task raised the prediction to a descriptive mean of 427, but 785 singleton strata could no longer move. The excess depends on what the permutation holds fixed. Questions about the same footage can differ considerably in difficulty.
+
+\begin{table}[t]
+\centering\small
+\caption{First-pass OmniVideoBench accuracy by task (\%). Each row uses the same questions for all systems. Small categories are descriptive.}
+\label{tab:types}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Task & $n$ & X & Y & Z\\
+\midrule
+Attributes &21&42.9&19.0&47.6\\
+Background and music &47&31.9&40.4&36.2\\
+Causal reasoning &140&42.1&37.1&44.3\\
+Counting &155&28.4&29.7&31.0\\
+Ego reasoning &71&47.9&46.5&50.7\\
+Fine perception &91&39.6&39.6&39.6\\
+Hypothetical &24&45.8&41.7&33.3\\
+Reference &98&31.6&30.6&35.7\\
+Relationships &24&70.8&50.0&62.5\\
+Sentiment &81&45.7&46.9&43.2\\
+Spatial &62&38.7&24.2&32.3\\
+Summary &49&53.1&40.8&42.9\\
+Temporal &137&35.8&29.9&32.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+X leads on summaries, Y on sentiment and Z on counting. All three score 39.6\% on fine perception. Counting and temporal items contribute 292 questions versus just 24 on relationships (Table~\ref{tab:types}). Section~7 isolates one aspect of counting with controlled sounds.
+
+For clips under one minute ($n=165$), X/Y/Z scored 49.7/41.2/48.5\%, compared with 31.1/29.9/29.9\% at ten minutes or longer ($n=264$). The negative association persisted within both unchanged and fully transcoded videos and after technical repair. Event density and question difficulty could still vary with duration.
+
+\section{Audio-only evaluation}
+MMAU used the same parser, accepting only the letters offered on each item (2, 4, 5 or 8 choices). All three systems scored at least 79\% (Table~\ref{tab:rq2}).
+
+Simultaneous 95\% intervals for X minus Y, X minus Z and Y minus Z were $[-2.33,2.90]$, $[-1.20,3.94]$ and $[-1.59,3.84]$ points. None resolves a winner.
+
+\begin{table}[t]
+\centering
+\caption{MMAU test-mini end-to-end accuracy (\%). Audio classes are prespecified descriptive strata; Z has two invalid Music calls.}
+\label{tab:rq2}
+\begin{tabular}{lrrrr}
+\toprule
+Class & $n$ & X & Y & Z \\
+\midrule
+All & 1000 & 80.4 & 80.1 & 79.0 \\
+Music & 334 & 75.1 & 77.8 & 72.5 \\
+Sound & 333 & 84.1 & 82.0 & 83.5 \\
+Speech & 333 & 82.0 & 80.5 & 81.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On music, Y led Z by 5.39 points across 334 items counting failures as errors and by 4.82 on 332 jointly valid items. Neither paired test survived Holm correction ($p=.114,.222$, respectively, Supplement~4). The music--speech interaction interval included zero. All three earned credit on 707 items. None earned credit on 117. Choosing a correct system whenever possible would score 883/1,000.
+
+Longer MMAU recordings were associated with lower accuracy. Adjusting for class, difficulty and option count gave odds ratios of 0.77, 0.76 and 0.79 per doubling of duration. Section~7 varies duration while holding the events fixed.
+
+\section{Matched inputs and answer changes}
+Full video improved mean accuracy over text by 9.3 points (95\% CI [3.7,15.1]) on the balanced video sample (Table~\ref{tab:modality}, Fig.~\ref{fig:modality-effects}). With the frames fixed, restoring the soundtrack changed accuracy by $-0.2$ points [$-1.6,1.3$]. Simultaneous intervals for differences in that effect were $[-4.7,3.5]$ for X versus Y and X versus Z, and $[-4.1,4.1]$ for Y versus Z. All three adjusted $p$ values were 1. Small differences remain possible.
+
+\begin{table}[H]
+\centering
+\caption{Balanced-subset end-to-end accuracy (\%). V is video with an encoded zero-amplitude audio track. The video-subset A score includes three invalid Y outputs as incorrect.}
+\label{tab:modality}
+\begin{tabular}{llrrr}
+\toprule
+Subset & Input & X & Y & Z \\
+\midrule
+OVB ($n=180$) & AV & 42.2 & 42.2 & 42.2 \\
+ & A & 40.0 & 35.6 & 44.4 \\
+ & V & 42.8 & 42.2 & 42.2 \\
+ & T & 31.7 & 33.3 & 33.9 \\
+\midrule
+MMAU ($n=150$) & A & 79.3 & 75.3 & 79.3 \\
+ & T & 64.0 & 64.7 & 66.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begingroup
+
+\input{modality_effects}
+\endgroup
+
+Restoring sound changed very few choices. X, Y and Z kept the same answer on 174, 173 and 173 of 180 questions. They corrected 2/3/2 errors, lost 3/3/2 correct answers and switched between wrong choices 1/1/3 times, respectively. All three missed 72 full-video questions and agreed on the wrong option on 50.
+
+Audio alone improved on text by 7.0 points [1.0,13.1] on the same 180 video questions and 12.9 [7.0,19.0] on 150 MMAU items (condition scores in Table~\ref{tab:modality}). Different questions preclude estimating the cost of adding vision from these two gains.
+
+\noindent\textbf{Output failures.} With newly prepared media for the same 180 items, 36 of Y's responses to silent video plus audio failed strict parsing despite normal stops. A reviewer assisted by ChatGPT identified 35 clear choices, 13 correct, and one ambiguous response. Crediting recovered answers moved the split-minus-video gap from $-8.3$ to $-1.1$ points post hoc. The primary score still counts invalid attempts as errors. In a separate paired comparison across all three systems, a stricter response instruction improved parsing by 3.7 points [2.7,4.8] but the accuracy gain was uncertain (1.6 points [$-0.4,3.6$]).
+
+\noindent\textbf{Shared errors.} One reviewer answered six questions before seeing the references or system choices. The systems agreed on a wrong option in four cases and chose different wrong options in one. X returned no answer in the sixth. The reviewer matched two references and flagged possible ambiguity in three cases. The overlapping tags included visual cues, music, timing and reasoning. Selection targeted shared errors, so the counts cannot estimate prevalence (Supplement~7).
+
+\noindent\textbf{Audible evidence.} Each system solved only one of four selected questions with either intact or muted video. All 48 choices repeated exactly across two runs. Even within the reviewed evidence windows, the two video conditions yielded the same answer in 11 of 12 comparisons. A reviewer had assessed eight items first in silence and then with sound. We sampled four by hash from the five with insufficient visual evidence, a confident correct audiovisual answer and no flagged ambiguity.
+
+Two post hoc author checks highlighted the difficulty of separating auditory evidence from visual timing cues (Supplement~7). They provide no estimate of the prevalence of such errors.
+
+\section{Delivering the same sound separately}
+
+We varied audio delivery on 120 regular questions from 116 source videos in DAVE EPIC, along with 30 incorrect-audio and 30 missing-sound negatives. One transport failure counted as incorrect. On regular questions, replacing the original video with silent video plus a separate audio file raised X/Y/Z accuracy from 29.2/22.5/41.7\% to 70.8/71.7/72.5\%. The gains averaged 40.6 points (source-cluster 95\% CI [33.6,47.5], all three Holm-adjusted $p<0.001$). At least one model improved on 79 questions and all three improved on 23. This comparison changes both the embedded track and the presence of a separate file.
+
+\noindent\textbf{Container and codec controls.} On 60 regular questions in a 90-item follow-up drawn from the same 180, mean accuracy was 33.9\% with the original file, 33.9\% after remuxing, 34.4\% after AAC re-encoding and 75.0\% with silent video plus WAV. Small codec differences cannot establish equivalence. To separate the two changes, we crossed embedded sound with WAV availability on 84 reused questions, excluding six technical checks (Fig.~\ref{fig:delivery} and Table~\ref{tab:paths}).
+
+\begin{table}[t]
+\centering\small
+\caption{DAVE accuracy (\%) with and without an additional WAV. Each cell uses the same 58 regular and 26 negative items. Only the audible row with WAV repeats audible content.}
+\label{tab:paths}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Video & Extra WAV & X & Y & Z\\
+\midrule
+Audible & No & 35.7 & 36.9 & 31.0\\
+Silent & No & 34.5 & 33.3 & 31.0\\
+Audible & Yes & 57.1 & 70.2 & 75.0\\
+Silent & Yes & 57.1 & 71.4 & 75.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Adding a WAV yielded similar gains with the original soundtrack (Fig.~\ref{fig:delivery}) and with silence (+34.9 points, 95\% source-cluster CI [27.4,42.9]). With the original track, 70 of the 83 net additional correct decisions came from regular questions. The net gain of 13 on negatives combines 16 additional correct rejections by Z with three fewer by X and no net change for Y. Without a WAV, restoring the embedded track added just 1.59 points [0.00,3.57]. In a post hoc family of nine contrasts, X's marginal WAV gain was 22.0 points smaller than Z's (Holm $p=.0288$). The follow-ups reuse questions, so they do not provide independent replication.
+
+\noindent\textbf{Position or meaning.} In a 90-question control we used position-neutral wording for \emph{none of the other four choices}. With text alone, moving this option reduced E selections from 266 to 54 of 270. Semantic \emph{none} choices barely changed (266 to 265). Choices tracked meaning more closely than position.
+
+\subsection{Sound recognition under controlled motion}
+We drew six five-second clips per class from ESC-10~\cite{piczak2015esc}, using 60 distinct sources. Each block contained two sounds and two option lists. We exchanged one category between lists so each sound had a specific answer on one list and required rejection on the other. The rejection position was balanced. The prespecified endpoint required both answers for the same recording to be correct.
+
+We held AAC packets fixed and moved a square across an otherwise uniform frame. With a static square, X/Y/Z passed both lists on 0/3/0 recordings out of 60 each. With motion, the counts were 0/2/2. Averaging within each of 30 blocks over both recordings and all three models gave a change of $+0.56$ percentage points (paired 95\% CI [$-1.43,2.55$], $p=0.573$). This simple motion left performance near the floor.
+
+\noindent\textbf{Changing the sound.} With fixed lists and frames, changing the embedded sound left 359/360 choices unchanged. Both recordings were identified in 170/180 system--list pairs with audio alone and 0/180 per embedded condition. With silent video plus WAV, 84/90 static and 83/90 moving pairs passed on 15 blocks (post hoc).
+
+\subsection{Conflicting soundtracks}
+\begin{figure}[t]
+\centering
+\begin{tabular}{@{}lccc@{}}\toprule
+Embedded & WAV & Tagged sound & Selected\\\midrule
+\textcolor{warm}{A} & B & \textcolor{warm}{A} & 5/432\\
+B & \textcolor{warm}{A} & \textcolor{warm}{A} & 423/432\\\bottomrule
+\end{tabular}
+\caption{Sound exchange schematic. A marks the tagged sound. Both channels change together. Counts pool 144 pairs and three systems per assignment. Neither assignment has a unique correct answer.}
+\label{fig:exchange}
+\end{figure}
+We used 36 pairs of environmental sounds and 108 pairs of synthetic beep sequences. The options were either sound, both, neither or uncertain.
+
+We swapped the embedded sound and the separate WAV while holding the image and choices fixed (Fig.~\ref{fig:exchange}). Each WAV came from its corresponding video track.
+
+Systems chose the tagged sound in 5/432 assignments when embedded and 423/432 when separate (difference 96.8 points [94.7,98.4], 144 paired blocks). In a post hoc check we held the separate sound fixed and made the embedded track agree, disagree or fall silent. The selected option had the same meaning in all 864 triplets (144 blocks, two directions, three systems). But with embedded audio alone, no system identified both members of even one pair correctly. With separate audio and silent video, X/Y/Z identified both members correctly in 137/136/143 of 144 pairs. The corresponding single-response totals were 21/864 embedded and 848/864 separate. The seven-block gap between Y and Z persisted without conflict. Weak embedded recognition leaves open whether the systems could compare two recognized sounds at all.
+
+\section{Retrieval among competing sounds}
+Separate delivery makes it possible to study retrieval with an audible target. In 144 new scenes, each of four groups contained a marker and one to four beeps. We asked for the count after the only rising sweep. The other markers were steady tones or descending sweeps. We extended each 12-second clip to 36 seconds with low-level noise, preserving every event and the gaps between them.
+
+\begin{figure}[t]
+\centering
+\input{length}
+\caption{(a) Mean accuracy over 144 scenes and three systems. (b) Loss from 12 to 36 seconds with descending sweeps minus loss with steady tones. Bars give marginal 95\% intervals from resampling scenes within target positions.}
+\label{fig:length}
+\end{figure}
+
+The padding manipulation also changed absolute target time. To compare the two interference conditions we computed the short-to-long loss within each scene, then subtracted the steady-tone loss from the descending-sweep loss. Padding the clip cost 20.6 points with descending sweeps and 1.2 with steady tones. The extra loss was 19.4 points [14.4, 24.8] (Fig.~\ref{fig:length}). X (28.5) and Y (21.5) each lost more than Z (8.3) on this contrast after Holm adjustment.
+
+On long clips with competing sweeps, a valid two-second cue raised accuracy from 47.7\% to 87.0\%. Across 144 scenes, correct counts rose from 47 to 113 for X, 43 to 119 for Y and 116 to 144 for Z. Providing the cue and presenting the target group alone each yielded 376/432 correct, with 34 decisions changing correctness in each direction. The cue comparison was exploratory and lacked a misleading cue. Because the distractors also differed in spectrum and padding shifted the target in time, the interaction cannot isolate a memory limitation.
+
+\noindent\textbf{Reporting time.} We asked which quarter of a recording contained the tone. For each of 96 recordings we held the duration, sound and option order fixed. One prompt listed the quarters by name. The other added time ranges, such as ``third (4.0 to 6.0 seconds)'' for an eight-second clip. Adding these ranges raised mean accuracy from 67.0\% to 96.2\% (+29.2 points [22.6,36.1]). The gap between the highest and lowest scores shrank from 23 to seven correct answers. The third quarter accounted for 53 of 84 net gains but also 56 of 95 initial errors. Longer labels, numerical cues and ceiling effects limit interpretation.
+
+On 96 natural recordings from MMAU, we instead asked which quarter had the highest mean squared amplitude. Mean accuracy rose by 7.3 points [1.0,13.9], but the prespecified X comparison was inconclusive ($p=0.405$, Supplement~10). Because both the recordings and the target changed, the smaller gain cannot be attributed to natural audio alone.
+
+\section{Choosing a system for validation}
+\noindent\textbf{Worst-task accuracy.} The input protocol changed which system we would validate first. Under a post hoc rule that maximizes the lowest accuracy across three DAVE tasks, X led on intact video (29.2\% versus 22.5\% for Y and 0\% for Z). With muted video plus WAV, Z led at 66.7\% (Table~\ref{tab:decision}). When false acceptance is costly under this second protocol, we would test Z's audio tower first in a common downstream model.
+
+\begin{table}[H]
+\centering\small
+\caption{Correct DAVE decisions with separate audio. Negative items require rejecting the list. The last row gives the lowest task accuracy, not a confidence bound.}
+\label{tab:decision}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Task & $n$ & X & Y & Z\\
+\midrule
+Regular &120&85&86&87\\
+Incorrect audio &30&8&11&20\\
+Missing sound &30&9&17&23\\
+\midrule
+Minimum (\%) &&26.7&36.7&66.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Z missed all 30 missing-sound items with intact video but answered 23 correctly with separate audio. To distinguish appropriate rejection from a general tendency to reject, we subtracted rejection on regular items from the mean rejection rate on the two negative tasks. Switching protocols increased this contrast 34.2 points more for Z than X (post hoc simultaneous 95\% interval [10.3,58.1]). The choice also depends on the task mix. With separate audio, Z led X by 15.6 points when each question had equal weight and by 29.4 when each task had equal weight. Only the latter gap exceeded the simultaneous 95\% margin of 27.1 points (Supplement~6). Y had the highest minimum across MMAU classes. Neither benchmark resolved the X--Z difference.
+
+\noindent\textbf{Cost of a missed match.} Consider a workload with 90\% regular queries and 5\% of each negative type. Charge five units for accepting a false match, one for choosing the wrong candidate on a regular item and $r$ for rejecting a true match. With silent video plus WAV, Z falsely accepted 17 of 60 negatives versus 32 for Y, but rejected 14 of 120 true matches versus seven for Y. At $r=1$, estimated loss favored Z over Y (0.389 versus 0.522, a gap of 0.133), although their difference fell within the simultaneous 95\% error margin of 0.164 for $0\le r\le1$. Y minimized sample loss above $r\approx3.52$ in the range tested (Supplement~6). This crossover illustrates the cost trade-off on these items, not a deployment threshold.
+
+\noindent\textbf{Limitations.} The APIs expose whole systems. We cannot separate service preprocessing, encoder quality and downstream behavior. The DAVE subsets overlap, and simple tone sequences cover only a narrow range of natural acoustic variation.
+
+\section{Conclusion}
+How sound reaches a system can change both its answers and which system merits further testing. The average gain on DAVE concealed opposite changes in correct rejection for X and Z. Evaluations should therefore include questions with no valid candidate and check recognition on each channel before interpreting a conflict.
+
+{\small\bibliographystyle{ieeenat_fullname}\bibliography{references}}
+\end{document}

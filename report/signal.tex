@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+\begin{groupplot}[oa,group style={group size=1 by 4,vertical sep=7pt},
+ width=.84\linewidth,xmin=0,xmax=12,xtick={0,3,6,9,12},
+ xticklabel=\empty,xtick pos=bottom,ytick pos=left,
+ ylabel style={font=\small},clip=true]
+\nextgroupplot[height=29pt,ymin=0,ymax=.39,ytick={0,.25},ylabel={Peak},xmajorgrids,
+ title style={at={(.375,1)},anchor=south},title={\textbf{(a)} Steady distractors}]
+\fill[pale] (axis cs:9,0) rectangle (axis cs:12,.39);
+\node[font=\small,anchor=south,text=ink,inner sep=1pt] at (axis cs:10.5,.25) {Target group};
+\addplot[const plot,ink,thin,fill=ink!80]table[x=time,y=amp]{far.dat}\closedcycle;
+\nextgroupplot[height=87pt,axis on top,ymin=0,ymax=2,ytick={0,1,2},ylabel={kHz}]
+\addplot graphics[xmin=0,xmax=12,ymin=-.015625,ymax=2.015625]{far.png};
+\draw[thin,ink!30] (axis cs:9,0)--(axis cs:9,2);
+\nextgroupplot[height=29pt,ymin=0,ymax=.39,ytick={0,.25},ylabel={Peak},xmajorgrids,
+ title style={at={(.375,1)},anchor=south},title={\textbf{(b)} Descending distractors},yshift=-18pt]
+\fill[pale] (axis cs:9,0) rectangle (axis cs:12,.39);
+\node[font=\small,anchor=south,text=ink,inner sep=1pt] at (axis cs:10.5,.25) {Target group};
+\addplot[const plot,ink,thin,fill=ink!80]table[x=time,y=amp]{near.dat}\closedcycle;
+\nextgroupplot[height=87pt,axis on top,ymin=0,ymax=2,ytick={0,1,2},ylabel={kHz},
+ xticklabel={\pgfmathprintnumber{\tick}},xlabel={Time in the 12 s clip (s) \quad [24--36 s in the longer clip]}]
+\addplot graphics[xmin=0,xmax=12,ymin=-.015625,ymax=2.015625]{near.png};
+\draw[thin,ink!30] (axis cs:9,0)--(axis cs:9,2);
+\end{groupplot}
+\end{tikzpicture}

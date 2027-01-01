@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{groupplot}[oa,group style={group size=2 by 1,horizontal sep=38pt},height=96pt,
+ width=.325\linewidth, title style={font=\small,yshift=-2pt}]
+\nextgroupplot[title={\textbf{(a)} Accuracy (\%)},xmin=0,xmax=44,xtick={12,36},xticklabels={12 s,36 s},
+ ymin=37,ymax=84,ytick={40,50,60,70,80},ymajorgrids]
+\addplot[black,mark=o,mark options={fill=white},nodes near coords,nodes near coords style={font=\small,anchor=south,inner sep=4pt,/pgf/number format/.cd,fixed,precision=1,fixed zerofill}] table[x=sec,y=steady]{means.dat};
+\addplot[black!72,mark=x,dashed,nodes near coords,nodes near coords style={font=\small,anchor=north east,inner sep=3pt,/pgf/number format/.cd,fixed,precision=1,fixed zerofill}] table[x=sec,y=sweep]{means.dat};
+\node[font=\small,text=ink] at (axis cs:32,63) {Steady};
+\node[font=\small,text=black] at (axis cs:13,53) {Descending};
+\nextgroupplot[title={\textbf{(b)} Extra loss (pp)},xmin=0,xmax=40,xtick={0,10,20,30,40},xmajorgrids,
+ ymin=.45,ymax=4.55,ytick={1,2,3,4},yticklabels={Mean,Z,Y,X}]
+\oaCI{X}{inter}\oaCI{Y}{inter}\oaCI{Z}{inter}\oaCI{Mean}{inter}
+\addplot[value] table[x expr=53,y=row,meta=mean]{inter.dat};
+\end{groupplot}
+\end{tikzpicture}
